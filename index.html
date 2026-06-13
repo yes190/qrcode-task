@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文本转二维码</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            font-size: 16px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: vertical;
+        }
+        button {
+            font-size: 18px;
+            padding: 10px 30px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #qrcode {
+            margin-top: 30px;
+            display: inline-block;
+        }
+        .tip {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>📱 文本转二维码</h2>
+    <textarea id="textInput" placeholder="在这里输入中文或任意文本..."></textarea>
+    <br>
+    <button onclick="generateQR()">生成二维码</button>
+    <div id="qrcode"></div>
+    <div class="tip">手机扫码后会在浏览器中显示你输入的文本</div>
+
+    <!-- 引入 qrcode.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        function generateQR() {
+            const text = document.getElementById('textInput').value.trim();
+            if (!text) {
+                alert('请先输入文本！');
+                return;
+            }
+
+            // 清空旧二维码
+            document.getElementById('qrcode').innerHTML = '';
+
+            // 动态构造显示文本的页面地址（当前网站下的 show.html）
+            const baseUrl = window.location.origin + window.location.pathname.replace(/index\.html$/, '');
+            const showUrl = baseUrl + 'show.html?text=' + encodeURIComponent(text);
+
+            // 生成二维码
+            new QRCode(document.getElementById('qrcode'), {
+                text: showUrl,
+                width: 256,
+                height: 256,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            // 同时把链接也显示出来，方便复制查看
+            const link = document.createElement('p');
+            link.innerHTML = '🔗 <a href="' + showUrl + '" target="_blank">预览显示页面</a>';
+            document.getElementById('qrcode').appendChild(link);
+        }
+    </script>
+</body>
+</html>

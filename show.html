@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>扫码文本</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            word-break: break-word;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" id="content">正在读取文本...</div>
+    <script>
+        // 从网址参数里取出文本
+        const params = new URLSearchParams(window.location.search);
+        const text = params.get('text');
+        if (text) {
+            try {
+                document.getElementById('content').textContent = decodeURIComponent(text);
+            } catch (e) {
+                document.getElementById('content').textContent = text;
+            }
+        } else {
+            document.getElementById('content').textContent = '没有接收到文本。';
+        }
+    </script>
+</body>
+</html>
